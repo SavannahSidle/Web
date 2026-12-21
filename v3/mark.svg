@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>MICA Digital mark</title>
+  <circle cx="32" cy="32" r="30" fill="#201725" stroke="#e9aa82" stroke-width="2"/>
+  <path d="M13 44V22l6-4 13 15 13-15 6 4v22h-7V29L32 43 20 29v15z" fill="#e9aa82"/>
+  <path d="M20 25l12 14 12-14v4L32 43 20 29z" fill="#b8785e"/>
+</svg>
