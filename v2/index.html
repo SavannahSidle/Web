@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MICA Digital | Human-centred design for Canadian businesses</title>
+  <meta name="description" content="MICA Digital is an Indigenous-owned Ottawa studio offering custom websites, prototyping, usability and accessibility testing, human factors research and technical illustration for Canadian businesses.">
+  <link rel="canonical" href="https://micadigital.ca/v2/">
+  <meta property="og:title" content="MICA Digital | Human-centred digital studio">
+  <meta property="og:description" content="An Ottawa-based Indigenous-owned studio designing accessible digital experiences for Canadian businesses.">
+  <meta name="theme-color" content="#071725">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://micadigital.ca/v2/">
+  <style>
+    :root {
+      color-scheme: light;
+      --plum: #291d30;
+      --plum-deep: #201725;
+      --plum-mid: #453249;
+      --ink: #302335;
+      --muted: #564654;
+      --ivory: #f7f0e5;
+      --paper: #fff9f0;
+      --copper: #e9aa82;
+      --rust: #88452f;
+      --lilac: #cbb6da;
+      --line: #cbb9aa;
+      --dark-line: #70566e;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Arial, Helvetica, sans-serif;
+      --measure: 1280px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: auto; }
+    body { margin: 0; background: var(--ivory); color: var(--ink); font: 16px/1.55 var(--sans); }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+    h1, h2, h3 { text-wrap: balance; }
+    h2 { font-size: clamp(38px, 4.8vw, 70px); letter-spacing: -.055em; line-height: 1.06; }
+    h3 { line-height: 1.15; }
+    a { color: inherit; text-underline-offset: .2em; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; }
+    .dark a:focus-visible { outline-color: var(--copper); }
+    .wrap { width: min(var(--measure), 90%); margin-inline: auto; }
+    .dark { background: var(--plum); color: var(--ivory); }
+    .skip { position: absolute; left: -10000px; top: 0; z-index: 10; }
+    .skip:focus { left: 12px; top: 12px; padding: 12px; background: var(--paper); color: var(--ink); }
+    section[id] { scroll-margin-top: 18px; }
+    .eyebrow, .index, .art-label {
+      font: 700 11px/1.4 var(--sans);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .eyebrow { color: var(--rust); }
+    .dark .eyebrow { color: var(--copper); }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 46px; padding: 11px 19px; border: 1px solid currentColor;
+      border-radius: 2px; font-weight: 700; font-size: 15px; text-decoration: none;
+    }
+    .button:hover { text-decoration: underline; text-underline-offset: .22em; }
+    .button-primary { background: var(--copper); color: var(--plum-deep); border-color: var(--copper); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .site-header { border-bottom: 1px solid var(--dark-line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-block: 18px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+    .brand svg { width: 43px; height: 43px; }
+    .brand strong { display: block; font-size: 26px; letter-spacing: -.06em; line-height: 1.12; }
+    .brand small { display: block; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; color: #e0c8be; }
+    .nav nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; }
+    .nav nav a:not(.button) { padding: 8px 0; text-decoration: none; font-size: 15px; }
+    .nav nav a:hover { text-decoration: underline; }
+    .hero {
+      display: grid; grid-template-columns: .95fr 1.05fr; align-items: center;
+      gap: clamp(24px, 4vw, 72px); padding-block: clamp(40px, 6vw, 90px);
+    }
+    .hero h1 { font-size: clamp(46px, 6.2vw, 96px); line-height: .99; letter-spacing: -.065em; margin: 20px 0 22px; }
+    .hero h1 em { color: var(--copper); font-weight: 400; }
+    .hero p { max-width: 480px; color: #e5d5cf; font-size: clamp(17px, 1.5vw, 21px); }
+    .figure { min-width: 0; border: 1px solid var(--dark-line); background: var(--plum-deep); }
+    .figure svg { display: block; width: 100%; height: auto; }
+    .figure figcaption {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      padding: 10px 14px; border-top: 1px solid var(--dark-line); color: #e0c8be;
+      font: 10px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+    }
+    .mineral-sheen { opacity: .58; transition: opacity .7s ease; }
+    .figure:hover .mineral-sheen { opacity: .95; }
+    .ribbon { border-block: 1px solid var(--dark-line); background: var(--plum-deep); }
+    .ribbon .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 14px; padding-block: 13px; }
+    .ribbon span { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+    .ribbon b { color: var(--copper); }
+    .section { padding-block: clamp(42px, 6vw, 88px); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+    .section-head h2 { margin-top: 8px; }
+    .section-head > p { max-width: 340px; color: var(--muted); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+    .service { background: var(--paper); border: 1px solid var(--line); border-top: 2px solid #a76b51; min-width: 0; }
+    .service summary { position: relative; display: block; cursor: pointer; list-style: none; padding: 16px 18px 19px; }
+    .service summary::-webkit-details-marker, .case summary::-webkit-details-marker { display: none; }
+    .service summary:hover { background: #f1e6d9; }
+    .service summary:focus-visible, .case summary:focus-visible { outline-offset: -4px; }
+    .service-art { display: flex; align-items: center; height: 59px; color: var(--rust); margin-bottom: 10px; }
+    .service-art svg { width: 76px; height: 58px; overflow: visible; }
+    .index { color: var(--rust); font-size: 10px; }
+    .service h3 { font-size: clamp(23px, 2.3vw, 34px); letter-spacing: -.045em; margin: 5px 0; }
+    .service summary p, .project p { color: var(--muted); font-size: 15px; }
+    .toggle {
+      position: absolute; top: 15px; right: 16px; width: 30px; height: 30px;
+      display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%;
+      color: var(--rust); font-size: 21px; line-height: 1;
+    }
+    .toggle::before { content: "+"; }
+    .service[open] .toggle::before { content: "−"; }
+    .service .extra { border-top: 1px solid var(--line); padding: 14px 18px 18px; font-size: 14px; color: var(--muted); }
+    .extra dl { margin: 0; }
+    .extra dt { color: var(--ink); font-weight: 700; margin-top: 9px; }
+    .extra dt:first-child { margin-top: 0; }
+    .extra dd { margin: 2px 0 0; }
+    .work {
+      background: #e9dccd; border-block: 1px solid var(--line); position: relative; overflow: hidden;
+    }
+    .strata { display: block; width: 100%; height: clamp(28px, 4.5vw, 68px); color: var(--rust); }
+    .work .section { padding-top: clamp(22px, 3vw, 42px); }
+    .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .project { min-width: 0; }
+    .project-art { width: 100%; aspect-ratio: 1.5; border: 1px solid #ad9988; display: block; }
+    .project-copy { padding: 15px 0 0; }
+    .project h3 { font-size: clamp(27px, 3vw, 43px); letter-spacing: -.05em; margin: 5px 0 6px; }
+    .project-links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: start; }
+    .project-links a, .case summary { font-size: 14px; font-weight: 700; }
+    .case summary { cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: .2em; }
+    .case summary::after { content: " +"; color: var(--rust); }
+    .case[open] summary::after { content: " −"; }
+    .case[open] { flex-basis: 100%; }
+    .case .case-body { margin-top: 12px; border-top: 1px solid #b8a392; padding-top: 12px; font-size: 14px; color: var(--muted); }
+    .case-body dl { margin: 0; }
+    .case-body dt { font-weight: 700; color: var(--ink); margin-top: 8px; }
+    .case-body dd { margin: 0; }
+    .process { display: grid; grid-template-columns: .8fr 1.6fr; gap: clamp(26px, 5vw, 80px); }
+    .process h2 { margin-top: 8px; }
+    .steps { padding: 0; margin: 0; list-style: none; }
+    .steps li { display: grid; grid-template-columns: 48px 1fr; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); }
+    .steps li::before { content: ""; }
+    .steps h3 { font-size: 26px; }
+    .steps p { color: var(--muted); margin-top: 4px; }
+    .about { background: var(--plum-mid); border-block: 1px solid var(--dark-line); }
+    .about-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(24px, 5vw, 80px); align-items: center; }
+    .about h2 { margin-top: 8px; }
+    .about p { color: #eaded6; font-size: clamp(17px, 1.6vw, 21px); }
+    .about .eyebrow { color: var(--lilac); }
+    .contact .wrap { display: flex; align-items: center; justify-content: space-between; gap: 22px; flex-wrap: wrap; }
+    .contact h2 { margin-top: 8px; }
+    .contact p { color: #e0c8be; margin-top: 8px; }
+    footer { padding-block: 18px; font-size: 13px; color: var(--muted); }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr 1fr; gap: 22px; }
+      .nav nav { gap: 6px 14px; }
+      .services-grid, .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .service h3 { font-size: 25px; }
+    }
+    @media (max-width: 680px) {
+      .nav { align-items: start; flex-direction: column; gap: 10px; padding-block: 14px; }
+      .nav nav { gap: 4px 15px; }
+      .nav nav a:not(.button) { font-size: 14px; }
+      .nav .button { min-height: 38px; padding: 6px 11px; font-size: 14px; }
+      .hero, .process, .about-layout { grid-template-columns: 1fr; }
+      .hero { padding-block: 30px; }
+      .hero h1 { font-size: clamp(45px, 11vw, 68px); }
+      .section-head { display: block; }
+      .section-head > p { margin-top: 10px; }
+      .projects { grid-template-columns: 1fr; gap: 30px; }
+      .project-art { aspect-ratio: 1.7; }
+    }
+    @media (max-width: 560px) {
+      .services-grid { grid-template-columns: 1fr; gap: 10px; }
+      .service summary { padding: 13px 48px 15px 16px; }
+      .service-art { height: 42px; margin-bottom: 5px; }
+      .service-art svg { width: 56px; height: 42px; }
+      .ribbon b { display: none; }
+      .ribbon span { font-size: 10px; letter-spacing: .08em; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+
+    /* MICA's midnight-blue identity meets the copper and lilac mineral study. */
+    :root {
+      --plum: #122331;
+      --plum-deep: #071725;
+      --plum-mid: #243447;
+      --ink: #132535;
+      --muted: #43566a;
+      --ivory: #eef3f8;
+      --paper: #f8fafc;
+      --line: #b8c8d6;
+      --dark-line: #43566a;
+      --rust: #82442f;
+      --copper: #efb18b;
+      --lilac: #cbb6da;
+      --sans: Arial, Helvetica, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    .site-header { background: #071725; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      background: #3a86ff; color: white; border: 1px solid #a6c9ff;
+      font: 700 23px/1 var(--sans); box-shadow: 0 0 22px #3a86ff30;
+    }
+    .brand strong { font: 700 23px/1.1 var(--sans); letter-spacing: -.055em; }
+    .brand strong em { font-style: normal; }
+    .brand small { color: #bed0e3; font-size: 9px; }
+    .nav .button { border-color: #9fb9d2; }
+    .mobile-nav { display: none; }
+    .hero-field {
+      position: relative; isolation: isolate; overflow: hidden;
+      background:
+        radial-gradient(ellipse at 78% 35%, #73526b45, transparent 43%),
+        radial-gradient(ellipse at 5% 90%, #173d5c70, transparent 40%),
+        linear-gradient(115deg, #071725, #122331 58%, #281f32);
+    }
+    .hero-field::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background-image:
+        radial-gradient(1px 1px at 17px 25px, #d6eaff9c 90%, transparent),
+        radial-gradient(1px 1px at 91px 77px, #a9c9ed70 90%, transparent),
+        radial-gradient(1px 1px at 162px 123px, #f5dac770 90%, transparent);
+      background-size: 211px 163px;
+      mask-image: linear-gradient(to bottom, #0009, transparent 95%);
+    }
+    .hero { padding-block: clamp(48px, 7vw, 112px); }
+    .hero h1 { max-width: 720px; }
+    .hero p { color: #d1deeb; }
+    .hero .eyebrow { color: #b9d5f5; }
+    .figure { background: #171d30; border-color: #596477; }
+    .figure figcaption { color: #d6dceb; border-color: #596477; }
+    .signals { background: #dce8f3; color: #172d43; border-block: 1px solid #afc2d4; }
+    .signal-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding-block: 16px; }
+    .signal-grid details { min-width: 0; border-inline-start: 2px solid #7e9cbb; padding-inline-start: 14px; }
+    .signal-grid summary { cursor: pointer; font-weight: 700; font-size: 15px; padding: 8px 0; }
+    .signal-grid p { font-size: 14px; color: #304960; padding: 0 0 8px; }
+    .signal-grid summary:focus-visible { outline-offset: 2px; }
+    .service { border-top-color: #7196bb; }
+    .service-art { color: #345f83; }
+    .service:nth-child(3n + 2) { border-top-color: #ae775e; }
+    .service:nth-child(3n + 2) .service-art { color: #88452f; }
+    .service:nth-child(3n) { border-top-color: #8c779e; }
+    .service:nth-child(3n) .service-art { color: #614a73; }
+    .work { background: #dfe8f0; }
+    .strata path:first-child { fill: #eef3f8; }
+    .work-more { margin-top: 26px; }
+    .work-more a { font-weight: 700; }
+    .steps { counter-reset: none; }
+    .steps li { counter-increment: none; grid-template-columns: 32px 1fr; }
+    .steps li::before {
+      content: ""; display: block; width: 25px; height: 14px; margin-top: 8px;
+      border-block: 2px solid #a76b51; transform: skewY(-15deg);
+    }
+    .about { background: linear-gradient(115deg, #122331, #302337); }
+    .contact { background: #071725; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .site-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .site-footer a { font-weight: 700; }
+    .mobile-nav summary { cursor: pointer; }
+    @media (max-width: 680px) {
+      .nav { flex-direction: row; align-items: center; position: relative; }
+      .desktop-nav { display: none !important; }
+      .mobile-nav { display: block; }
+      .mobile-nav summary {
+        padding: 10px 14px; min-height: 44px; border: 1px solid #9fb9d2;
+        color: #f5f8fc; font-weight: 700;
+      }
+      .mobile-nav nav {
+        position: absolute; z-index: 5; top: calc(100% - 4px); right: 0;
+        display: flex; flex-direction: column; align-items: stretch; gap: 2px;
+        min-width: 190px; padding: 10px 16px; background: #102536;
+        border: 1px solid #71869a; box-shadow: 0 8px 20px #07172540;
+      }
+      .mobile-nav nav a { padding: 10px 4px; min-height: 44px; }
+      .signal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .hero { padding-block: 32px; }
+    }
+    @media (max-width: 360px) {
+      .signal-grid { grid-template-columns: 1fr; }
+      .brand strong { font-size: 20px; }
+      .brand-mark { width: 36px; height: 36px; }
+    }
+
+    .brand-mark {
+      border-radius: 50%; background: transparent; color: #f5f8fc;
+      border: 1px solid #89acd4; box-shadow: 0 0 20px #7aa8ee25;
+    }
+    .button-primary { background: #88b6f5; border-color: #88b6f5; color: #071725; }
+    .site-header a:focus-visible, .mobile-nav summary:focus-visible { outline-color: #b9d5f5; }
+    .hero-field::after {
+      content: ""; position: absolute; z-index: -1; pointer-events: none;
+      width: 68vw; height: 68vw; min-width: 540px; min-height: 540px;
+      right: -18%; top: -55%; border: 1px solid #a9c9ed24; border-radius: 50%;
+      transform: rotate(-24deg) scaleY(.72);
+    }
+    .figure { background: transparent; border: 0; }
+    .figure figcaption { border-top: 1px solid #596477; }
+    .service-art { margin-bottom: 14px; }
+    .signal-grid summary::marker { color: #345f83; }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- Reusable, decorative line illustrations. Each service has its own drawing. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <defs>
+    <symbol id="icon-web" viewBox="0 0 80 60">
+      <rect x="5" y="7" width="65" height="43" rx="2"/><path d="M5 17h65 M12 12h1m5 0h1m5 0h1 M13 24h23v19H13z M42 25h20m-20 7h16m-16 7h20 M16 55h43"/>
+    </symbol>
+    <symbol id="icon-prototype" viewBox="0 0 80 60">
+      <path d="M8 37 42 19 71 32 37 50z M8 37v6l29 14 34-19v-6 M37 50v7 M13 25 43 9 67 20 37 37z M13 25v5l24 12 30-17v-5 M37 37v5"/>
+      <path d="m23 24 17-9 15 7-17 10z M47 9l8-4 14 7-8 5" stroke-dasharray="3 3"/>
+    </symbol>
+    <symbol id="icon-usability" viewBox="0 0 80 60">
+      <circle cx="20" cy="17" r="8"/><path d="M6 43c0-11 6-17 14-17 5 0 9 2 12 7 M39 10h32v34H39z M44 18h22m-22 6h13m-13 6h18 M29 42l8 8 13-13 M35 51l4 4"/>
+    </symbol>
+    <symbol id="icon-access" viewBox="0 0 80 60">
+      <circle cx="39" cy="30" r="24"/><circle cx="39" cy="16" r="4"/>
+      <path d="m23 25 16 4 16-4 M39 22v15m0 0L29 49m10-12 10 12 M65 12l7 7m-7 0 7-7"/>
+    </symbol>
+    <symbol id="icon-human" viewBox="0 0 80 60">
+      <circle cx="27" cy="13" r="7"/><path d="m27 21 8 13 14 2 M27 23l-5 15 15 7 5 11 M22 38l-8 15 M48 17h23v27H48z M53 24h13m-13 6h10 M42 38h7 M5 56h66"/>
+    </symbol>
+    <symbol id="icon-illustration" viewBox="0 0 80 60">
+      <path d="M7 45 32 9l24 36z M18 39l14-20 14 20z M32 9v36 M5 51h53m-45-3v6m9-6v6m10-6v6m10-6v6 M55 29 68 9l5 3-13 20z M55 29l-2 8 7-5"/>
+    </symbol>
+  </defs>
+</svg>
+<header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#main" aria-label="MICA Digital V2 home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span><strong>MICA <em>Digital</em></strong><small>Made in Canada Digital</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="#services">Services</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#about">About</a><a class="button" href="#contact">Contact</a></nav>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile navigation"><a href="#services">Services</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#about">About</a><a class="button" href="#contact">Contact</a></nav>
+      </details>
+    </div>
+  </header>
+  <main id="main">
+  <div class="dark hero-field">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow">Ottawa · Made in Canada Digital</div>
+        <h1 id="hero-title">Design for the way people <em>actually work.</em></h1>
+        <p>MICA Digital is an Indigenous-owned Ottawa studio creating accessible websites, prototypes, research and visual explanations for Canadian businesses.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#contact">Discuss your project</a>
+          <a class="button" href="#services">Explore services <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="figure">
+        <svg viewBox="0 0 580 430" role="img" aria-labelledby="mineral-title mineral-desc">
+          <title id="mineral-title">Mica material study</title>
+          <desc id="mineral-desc">An illustration of overlapping, translucent copper and lilac mineral sheets with fine cleavage lines.</desc>
+          <defs>
+            <pattern id="mineral-grid" width="23" height="23" patternUnits="userSpaceOnUse">
+              <path d="M23 0H0V23" fill="none" stroke="#b89aaf" stroke-opacity=".17" stroke-width="1"/>
+            </pattern>
+            <linearGradient id="lower-sheet" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#69415c"/><stop offset=".48" stop-color="#a56655"/><stop offset="1" stop-color="#39293d"/>
+            </linearGradient>
+            <linearGradient id="upper-sheet" x1="0" y1=".1" x2=".95" y2=".85">
+              <stop stop-color="#6d526f"/><stop offset=".28" stop-color="#d38b6e"/>
+              <stop offset=".48" stop-color="#f1b68c"/><stop offset=".65" stop-color="#9a6572"/><stop offset="1" stop-color="#51405d"/>
+            </linearGradient>
+            <linearGradient id="reflection" x1="0" y1="0" x2="1" y2=".7">
+              <stop stop-color="#ecd3e1" stop-opacity="0"/><stop offset=".43" stop-color="#f3be99" stop-opacity=".15"/>
+              <stop offset=".51" stop-color="#fff1dc" stop-opacity=".65"/><stop offset=".58" stop-color="#d6bedf" stop-opacity=".22"/><stop offset="1" stop-color="#d6bedf" stop-opacity="0"/>
+            </linearGradient>
+            <pattern id="cleavage" width="15" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-17)">
+              <path d="M0 1h15M0 4h15M0 10h15" stroke="#f4c39e" stroke-opacity=".32" stroke-width=".8"/>
+            </pattern>
+            <clipPath id="upper-clip"><path d="m43 139 119-80 218-10 151 76-115 91-207 36-133-55z"/></clipPath>
+            <clipPath id="lower-clip"><path d="m48 220 129-73 217-9 144 73-120 87-210 38-127-57z"/></clipPath>
+          </defs>
+          <rect width="580" height="430" fill="none"/>
+          <rect width="580" height="430" fill="url(#mineral-grid)"/>
+          <g stroke="#a38b9f" stroke-opacity=".45" fill="none" stroke-width="1">
+            <path d="M22 64V22h42M516 22h42v42M22 366v42h42M516 408h42v-42"/>
+            <path d="M290 16v12m-6-6h12M18 215h12m-6-6v12M550 215h12m-6-6v12"/>
+          </g>
+          <!-- Offset layers expose thin, irregular cleavage edges. -->
+          <g stroke-linejoin="round">
+            <path d="m49 247 130-74 214-7 144 72-120 86-209 38-130-58z" fill="#593c52" stroke="#b47867" stroke-width="1.5"/>
+            <path d="m49 237 130-74 214-7 144 72-120 86-209 38-130-58z" fill="#76506a" stroke="#d59878" stroke-width="1.5"/>
+            <path d="m48 220 129-73 217-9 144 73-120 87-210 38-127-57z" fill="url(#lower-sheet)" stroke="#e1a481" stroke-width="1.6"/>
+            <g clip-path="url(#lower-clip)">
+              <rect x="30" y="130" width="530" height="220" fill="url(#cleavage)"/>
+              <path d="m42 233 192-61 177 13-152 121z" fill="#b4736a" opacity=".38"/>
+              <path d="m259 306 152-121 139 18-134 104z" fill="#b39ab8" opacity=".27"/>
+            </g>
+            <path d="m43 156 119-80 218-10 151 76-115 91-207 36-133-55z" fill="#7a4e5e" stroke="#e4a483" stroke-width="1.6"/>
+            <path d="m43 139 119-80 218-10 151 76-115 91-207 36-133-55z" fill="url(#upper-sheet)" stroke="#e9ae89" stroke-width="1.8"/>
+            <g clip-path="url(#upper-clip)">
+              <path d="m36 140 129-88 71 47-112 86z" fill="#a77983" opacity=".56"/>
+              <path d="m165 52 215-8-144 55z" fill="#c6a5b8" opacity=".55"/>
+              <path d="m236 99 144-55 92 65-171 63z" fill="#e6a67b" opacity=".34"/>
+              <path d="m301 172 171-63 68 13-123 100z" fill="#796489" opacity=".48"/>
+              <path d="m124 185 112-86 65 73-92 84z" fill="#aa6e62" opacity=".48"/>
+              <path d="m209 256 92-84 116 44z" fill="#d89878" opacity=".4"/>
+              <rect x="30" y="45" width="510" height="225" fill="url(#cleavage)" opacity=".8"/>
+              <rect class="mineral-sheen" x="30" y="45" width="510" height="225" fill="url(#reflection)"/>
+              <g fill="none" stroke="#ffe1bd" stroke-width="1" opacity=".45">
+                <path d="m43 151 158-69 179-21 138 67M57 166l163-68 155-23 129 63M76 180l164-66 131-23 114 60"/>
+                <path d="m116 209 143-61 105-29 91 47M147 222l135-59 82-25 66 40M175 236l128-55 59-21 43 30"/>
+              </g>
+            </g>
+            <path d="m49 205 160 55 207-36 111-86M52 213l157 55 207-36 108-83" fill="none" stroke="#f0b48e" stroke-opacity=".65"/>
+          </g>
+          <g stroke="#e9aa82" stroke-width="1.2" fill="none">
+            <path d="M30 81h57l47 21"/><circle cx="134" cy="102" r="3"/>
+            <path d="M551 279h-45l-50 38"/><circle cx="456" cy="317" r="3"/>
+          </g>
+          <g fill="#efbb99" font-family="Arial, sans-serif" font-size="10" letter-spacing="1.5">
+            <text x="30" y="72">CLEAVAGE</text><text x="452" y="269">LAYERS</text>
+            <text x="30" y="398">MICA / MATERIAL STUDY</text>
+          </g>
+        </svg>
+        <figcaption><span>Material study</span><span>MICA Digital</span></figcaption>
+      </figure>
+    </section>
+    <div class="signals">
+      <div class="wrap signal-grid" aria-label="Studio commitments">
+        <details><summary>Indigenous-owned</summary><p>An Indigenous-owned studio led by Savannah Sidle in Ottawa.</p></details>
+        <details><summary>Canadian-made</summary><p>Based in Ottawa and working with businesses across Canada.</p></details>
+        <details><summary>Accessible by design</summary><p>We consider how people use websites across devices and abilities.</p></details>
+        <details><summary>Clear project scope</summary><p>We discuss the work, deliverables and next steps before a project begins.</p></details>
+      </div>
+    </div>
+  </div>
+<section class="wrap section" id="services" aria-labelledby="services-title">
+  <div class="section-head">
+    <div><div class="eyebrow">What we offer</div><h2 id="services-title">Studio services</h2></div>
+    <p>Open a service to see who it helps and what you can receive.</p>
+  </div>
+  <div class="services-grid">
+    <details class="service">
+      <summary>
+        <span class="service-art"><svg aria-hidden="true" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-web"/></svg></span>
+        <h3>Web design &amp; development</h3>
+        <p>Clear, responsive websites for Canadian businesses.</p><span class="toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="extra"><dl>
+        <dt>What it does</dt><dd>Plans, designs and builds a website around your visitors’ tasks.</dd>
+        <dt>Who it helps</dt><dd>Businesses launching or refreshing their online presence.</dd>
+        <dt>What you receive</dt><dd>A responsive site and handover guidance.</dd>
+        <dt>Example deliverable</dt><dd>A live website with navigation and page documentation.</dd>
+      </dl></div>
+    </details>
+    <details class="service">
+      <summary>
+        <span class="service-art"><svg aria-hidden="true" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-prototype"/></svg></span>
+        <h3>Prototyping</h3>
+        <p>Clickable concepts to explore an idea early.</p><span class="toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="extra"><dl>
+        <dt>What it does</dt><dd>Turns an idea into a model people can try.</dd>
+        <dt>Who it helps</dt><dd>Teams deciding how a product or service should work.</dd>
+        <dt>What you receive</dt><dd>A prototype and notes on design decisions.</dd>
+        <dt>Example deliverable</dt><dd>A clickable flow for a booking task.</dd>
+      </dl></div>
+    </details>
+    <details class="service">
+      <summary>
+        <span class="service-art"><svg aria-hidden="true" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-usability"/></svg></span>
+        <h3>Usability testing</h3>
+        <p>Find where people get stuck on key tasks.</p><span class="toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="extra"><dl>
+        <dt>What it does</dt><dd>Observes people using a product to identify difficulties.</dd>
+        <dt>Who it helps</dt><dd>Teams improving an existing or proposed experience.</dd>
+        <dt>What you receive</dt><dd>Observed issues and prioritized recommendations.</dd>
+        <dt>Example deliverable</dt><dd>A task-by-task findings report.</dd>
+      </dl></div>
+    </details>
+    <details class="service">
+      <summary>
+        <span class="service-art"><svg aria-hidden="true" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-access"/></svg></span>
+        <h3>Accessibility testing</h3>
+        <p>Identify barriers in digital experiences.</p><span class="toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="extra"><dl>
+        <dt>What it does</dt><dd>Reviews selected pages and tasks for accessibility barriers.</dd>
+        <dt>Who it helps</dt><dd>Organizations improving access for disabled users.</dd>
+        <dt>What you receive</dt><dd>A scoped review with suggested fixes.</dd>
+        <dt>Example deliverable</dt><dd>A documented issue list with reproduction steps.</dd>
+      </dl></div>
+    </details>
+    <details class="service">
+      <summary>
+        <span class="service-art"><svg aria-hidden="true" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-human"/></svg></span>
+        <h3>Human factors research</h3>
+        <p>Understand how people use tools and systems.</p><span class="toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="extra"><dl>
+        <dt>What it does</dt><dd>Examines the relationship between people, tasks and environments.</dd>
+        <dt>Who it helps</dt><dd>Teams designing tools for complex everyday work.</dd>
+        <dt>What you receive</dt><dd>A summary of needs, constraints and opportunities.</dd>
+        <dt>Example deliverable</dt><dd>A task analysis with design recommendations.</dd>
+      </dl></div>
+    </details>
+    <details class="service">
+      <summary>
+        <span class="service-art"><svg aria-hidden="true" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-illustration"/></svg></span>
+        <h3>Technical illustration</h3>
+        <p>Make complex information easier to understand.</p><span class="toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="extra"><dl>
+        <dt>What it does</dt><dd>Creates clear visual explanations of objects or processes.</dd>
+        <dt>Who it helps</dt><dd>Businesses and educators preparing instructions or guides.</dd>
+        <dt>What you receive</dt><dd>Labelled illustrations tailored to the audience.</dd>
+        <dt>Example deliverable</dt><dd>An annotated assembly diagram or visual guide.</dd>
+      </dl></div>
+    </details>
+  </div>
+</section>
+<section class="work" id="work" aria-labelledby="work-title">
+  <svg class="strata" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#f7f0e5" d="M0 0h1200v20L817 47 460 25 0 49z"/>
+    <path fill="#bd8269" d="M0 49 460 25 817 47 1200 20v7L817 55 460 33 0 57z"/>
+    <path fill="#baa2bf" d="M0 59 460 35 817 57 1200 29v4L817 61 460 39 0 63z"/>
+  </svg>
+  <div class="wrap section">
+    <div class="section-head">
+      <div><div class="eyebrow">Selected work</div><h2 id="work-title">Selected work</h2></div>
+      <p>Explore websites and prototypes for different audiences.</p>
+    </div>
+    <div class="projects">
+      <article class="project">
+        <svg class="project-art" viewBox="0 0 360 240" role="img" aria-label="Illustrated bakery identity with a pastry and arched typography">
+          <rect width="360" height="240" fill="#d7a47d"/>
+          <path d="M20 220V100a100 100 0 0 1 200 0v120z" fill="#f9e7cd" stroke="#6e4439" stroke-width="1.5"/>
+          <path d="M30 220V100a90 90 0 0 1 180 0v120" fill="none" stroke="#b97755"/>
+          <g fill="#653c34" font-family="Georgia, serif"><text x="120" y="73" font-size="25" text-anchor="middle">Whisked</text><text x="120" y="96" font-size="23" font-style="italic" text-anchor="middle">Away</text></g>
+          <g fill="#b76743" stroke="#72402d" stroke-width="1.6" stroke-linejoin="round">
+            <path d="M48 169q13-37 47-41 35-9 62 14 18 13 32 42-18-8-34-15-14 12-35 15-22-1-39-14-16 1-33-1z"/>
+            <path d="M81 170q-5-22 14-42 13 14 17 54M112 182q12-28 6-55 23 7 37 42M155 169q-4-17-14-32"/>
+          </g>
+          <g stroke="#f6c59a" fill="none" stroke-width="2"><path d="M88 153q3-11 9-18m23 30q6-18 1-30m29 19-9-14"/></g>
+          <g stroke="#88533e" fill="none" opacity=".65"><path d="M249 22v197m10-197v197m10-197v197m10-197v197m10-197v197m10-197v197m10-197v197m10-197v197m10-197v197"/></g>
+          <text x="244" y="229" fill="#653c34" font-family="Arial" font-size="9" letter-spacing="1.4">BAKERY / STUDY</text>
+        </svg>
+        <div class="project-copy">
+          <div class="index">Bakery website</div><h3>Whisked Away</h3>
+          <p>A bakery website with a warm identity and clear navigation.</p>
+          <div class="project-links">
+            <a href="https://savannahsidle.github.io/WhiskedAway/">View website ↗</a>
+            <details class="case"><summary>Project notes</summary><div class="case-body"><dl>
+              <dt>Problem &amp; audience</dt><dd>Help bakery customers find and understand the offering.</dd>
+              <dt>Design focus</dt><dd>Warm visual identity and straightforward navigation.</dd>
+              <dt>Project type</dt><dd>Bakery website.</dd>
+            </dl></div></details>
+          </div>
+        </div>
+      </article>
+      <article class="project">
+        <svg class="project-art" viewBox="0 0 360 240" role="img" aria-label="Illustrated gecko on a layered terrarium field study">
+          <rect width="360" height="240" fill="#33293e"/>
+          <g fill="none" stroke="#ab91ad" stroke-opacity=".5" stroke-width="1">
+            <path d="M0 181q63-73 137-43t130-34 93-18M0 194q65-74 137-44t130-33 93-19M0 207q66-75 137-45t130-31 93-19M0 221q65-75 137-45t130-30 93-19M0 235q68-75 137-45t130-30 93-19"/>
+          </g>
+          <g fill="#c88668" stroke="#f0b38d" stroke-width="1.5" stroke-linejoin="round">
+            <path d="M51 137q32 22 62-4 18-18 36-30 26-17 57-10 21 6 39-6 12-14 28-12l24 12-7 14-30 4q-16 20-43 22-36-2-56 12-30 23-58 26-37 2-52-28z"/>
+            <path d="m145 111-20-21-19 3-8-6 8 1-3-8 7 7 4-9 2 11 18-7 26 18z"/>
+            <path d="m166 128-11 23 20 11 3 10-6-7-1 10-4-11-8 5 5-9-20-6 9-25z"/>
+            <path d="m213 96 5-24 18-10 6-9-1 10 10-3-9 8 8 2-12 1-12 10-3 19z"/>
+            <path d="m225 119 14 20 18-2 9 6-9-1 4 8-8-7-7 7 3-10-16 4-17-18z"/>
+          </g>
+          <circle cx="279" cy="88" r="3" fill="#302335"/>
+          <g fill="none" stroke="#774936" stroke-width="1.2" opacity=".8"><path d="m159 107 10 15m2-21 10 19m5-22 10 20m5-22 9 20m46-32 6 15"/></g>
+          <text x="16" y="23" font-family="Arial" font-size="10" letter-spacing="1.4" fill="#f1cfb5">ALIEN ARBOREAL / FIELD STUDY</text>
+        </svg>
+        <div class="project-copy">
+          <div class="index">Business website</div><h3>Alien Arboreal</h3>
+          <p>Animal profiles, family histories and collection information.</p>
+          <div class="project-links">
+            <a href="https://alienarboreal.com/">View website ↗</a>
+            <details class="case"><summary>Project notes</summary><div class="case-body"><dl>
+              <dt>Problem &amp; audience</dt><dd>Organize animal and collection information for visitors.</dd>
+              <dt>Design focus</dt><dd>Readable profiles and family histories.</dd>
+              <dt>Project type</dt><dd>Business website.</dd>
+            </dl></div></details>
+          </div>
+        </div>
+      </article>
+      <article class="project">
+        <svg class="project-art" viewBox="0 0 360 240" role="img" aria-label="Illustrated television interface with large, clearly separated controls">
+          <rect width="360" height="240" fill="#cbb7d3"/>
+          <g fill="none" stroke="#806689" opacity=".55"><path d="M0 184 180 82l180 102M0 198 180 96l180 102M0 212 180 110l180 102M0 226 180 124l180 102"/></g>
+          <path d="m165 182-6 22-31 9h104l-31-9-5-22" fill="#513c58" stroke="#382a40" stroke-width="2"/>
+          <rect x="30" y="28" width="300" height="158" rx="7" fill="#46334c" stroke="#32243b" stroke-width="2"/>
+          <rect x="40" y="38" width="280" height="136" rx="3" fill="#f9eedf"/>
+          <rect x="52" y="50" width="256" height="27" rx="3" fill="#604a69"/>
+          <text x="63" y="68" font-family="Arial" font-size="13" fill="#fff6e8">What would you like to watch?</text>
+          <g fill="#e4d2df" stroke="#765e7d" stroke-width="1.3"><rect x="52" y="88" width="77" height="70" rx="4"/><rect x="141" y="88" width="77" height="70" rx="4"/><rect x="230" y="88" width="77" height="70" rx="4"/></g>
+          <g fill="#654d6b"><path d="m84 106 18 11-18 11z"/><circle cx="179" cy="117" r="11"/><path d="m258 107 22 0v19h-22z"/></g>
+          <g fill="#49374d" font-family="Arial" font-size="11" text-anchor="middle"><text x="90" y="146">Watch</text><text x="179" y="146">Shows</text><text x="268" y="146">Guide</text></g>
+          <text x="18" y="229" font-family="Arial" font-size="10" letter-spacing="1.3" fill="#49374d">EZ-TV / INTERFACE STUDY</text>
+        </svg>
+        <div class="project-copy">
+          <div class="index">Accessible prototype</div><h3>EZ-TV</h3>
+          <p>A television interface concept for people living with dementia.</p>
+          <div class="project-links">
+            <a href="https://savannahsidle.github.io/EZ-TV/">View prototype ↗</a>
+            <details class="case"><summary>Project notes</summary><div class="case-body"><dl>
+              <dt>Problem &amp; audience</dt><dd>Explore television navigation for people living with dementia.</dd>
+              <dt>Design focus</dt><dd>Clear choices and accessible interaction.</dd>
+              <dt>Project type</dt><dd>Interface concept and prototype.</dd>
+            </dl></div></details>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="work-more"><a href="../#design-studies">Explore MICA’s interface studies <span aria-hidden="true">↗</span></a></div>
+  </div>
+</section>
+<section class="wrap section process" id="approach" aria-labelledby="process-title">
+  <div><div class="eyebrow">How we work</div><h2 id="process-title">A clear process</h2></div>
+  <ol class="steps">
+    <li><div><h3>Understand the problem</h3><p>Define the audience, tasks and constraints together.</p></div></li>
+    <li><div><h3>Make and test</h3><p>Choose methods that fit the question and examine the evidence.</p></div></li>
+    <li><div><h3>Share useful findings</h3><p>Provide clear recommendations and visual documentation.</p></div></li>
+  </ol>
+</section>
+<section class="dark about section" id="about" aria-labelledby="about-title">
+  <div class="wrap about-layout">
+    <div><div class="eyebrow">Founder · MICA Digital</div><h2 id="about-title">Savannah Sidle</h2></div>
+    <p>Savannah brings a background in psychology and Human–Computer Interaction to MICA Digital, an Indigenous-owned studio in Ottawa. Her interests include human–AI interaction, accessibility and visual problem-solving.</p>
+  </div>
+</section>
+<section class="dark contact section" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div><div class="eyebrow">Project inquiries</div><h2 id="contact-title">Discuss a project</h2><p>Tell MICA what you’re working on and what you need.</p></div>
+    <div class="contact-actions"><a class="button button-primary" href="../contact.html">Start a project</a><a class="button" href="mailto:info@micadigital.ca">Email MICA Digital ↗</a></div>
+  </div>
+</section>
+</main>
+<footer class="wrap site-footer"><a href="../">Original MICA homepage</a>
+      <span>© MICA Digital · Ottawa · Working across Canada</span></footer>
+<script>
+  // Close the mobile menu after choosing a destination or pressing Escape.
+  const menu = document.querySelector(".mobile-nav");
+  menu.addEventListener("click", event => {
+    if (event.target.closest("a")) menu.open = false;
+  });
+  menu.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menu.open) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
+  });
+</script>
+</body>
+</html>
