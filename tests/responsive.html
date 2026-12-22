@@ -29,6 +29,41 @@ const run = document.getElementById("run");
 const results = document.getElementById("results");
 const frames = document.getElementById("frames");
 const widths = [320,390,768,1024,1440];
+// Sample text on solid backgrounds. Gradients, images and translucent layers
+// require a separate visual review and are deliberately excluded.
+function contrastSample(win, doc) {
+  const rgb = color => {
+    const m = color.match(/^rgba?[(]([^)]+)[)]$/);
+    if (!m) return null;
+    const parts = m[1].split(",").map(Number);
+    return parts.length >= 3 ? [parts[0], parts[1], parts[2], parts[3] ?? 1] : null;
+  };
+  const luminance = color => {
+    const c = color.slice(0,3).map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+    return .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
+  };
+  let checked = 0;
+  const issues = [];
+  for (const el of doc.querySelectorAll("h1,h2,h3,p,a,summary,strong,dt,dd,li,button,label,small,.eyebrow,.index,.service-title,.service-description")) {
+    if (el.closest("[aria-hidden=true]") || !el.checkVisibility() || ![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+    const style = win.getComputedStyle(el), fg = rgb(style.color);
+    if (!fg || fg[3] !== 1) continue;
+    let bg = null;
+    for (let parent = el; parent; parent = parent.parentElement) {
+      const css = win.getComputedStyle(parent), color = rgb(css.backgroundColor);
+      if (css.opacity !== "1" || css.backgroundImage !== "none" || (color && color[3] > 0 && color[3] < 1)) break;
+      if (color && color[3] === 1) { bg = color; break; }
+    }
+    if (!bg) continue;
+    checked++;
+    const a = luminance(fg), b = luminance(bg);
+    const ratio = (Math.max(a,b) + .05) / (Math.min(a,b) + .05);
+    const size = parseFloat(style.fontSize), weight = parseInt(style.fontWeight,10);
+    const minimum = size >= 24 || (size >= 18.66 && weight >= 700) ? 3 : 4.5;
+    if (ratio < minimum) issues.push({text:el.textContent.trim().slice(0,50),ratio:Math.round(ratio*100)/100,minimum});
+  }
+  return {checked,issueCount:issues.length,examples:issues.slice(0,8)};
+}
 function checkWidth(width, path) {
   return new Promise(resolve => {
     const frame = document.createElement("iframe");
@@ -59,7 +94,7 @@ function checkWidth(width, path) {
         const columns = grid ? win.getComputedStyle(grid).gridTemplateColumns : null;
         const entries = [...win.performance.getEntriesByType("navigation"), ...win.performance.getEntriesByType("resource")];
         const bytes = key => entries.reduce((sum, entry) => sum + (entry[key] || 0), 0);
-        finish({width,viewport:win.innerWidth,columns,initialOverflow,expandedOverflow,serviceOpened,mobileMenuVisible,menuOpened,menuClosedAfterLink,resourceEntries:entries.length,encodedBodyBytes:bytes("encodedBodySize"),transferBytes:bytes("transferSize")});
+        finish({width,viewport:win.innerWidth,columns,initialOverflow,expandedOverflow,serviceOpened,mobileMenuVisible,menuOpened,menuClosedAfterLink,resourceEntries:entries.length,encodedBodyBytes:bytes("encodedBodySize"),transferBytes:bytes("transferSize"),contrast:contrastSample(win,doc)});
       } catch (error) { finish({width,error:String(error)}); }
     };
     frame.src = path;
