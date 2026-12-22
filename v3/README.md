@@ -13,3 +13,7 @@ The form posts to FormSubmit for projects@micadigital.ca and retains the honeypo
 ## Publishing
 
 Promote verified preview changes to the corresponding root files, updating canonical URLs, robots directives and the sitemap. Check the public pages and GitHub Pages build after pushing to main.
+
+## Stylesheet caching
+
+After changing the stylesheet, update the `?v=` value in HTML references to its new SHA-256 prefix. Update the root and preview references independently when promoting.
