@@ -9,7 +9,7 @@ ROOT = Path.cwd()
 PAGES = ("index.html", "services.html", "web-design.html", "website-redesign.html",
          "accessible-web-design.html", "web-development.html", "about.html",
          "contact.html", "thanks.html", "accessibility.html", "whisked-away.html",
-         "alien-arboreal.html", "ez-tv.html")
+         "alien-arboreal.html", "ez-tv.html", "work.html")
 
 class Page(HTMLParser):
     def __init__(self, path):
