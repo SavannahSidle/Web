@@ -414,3 +414,9 @@ p,dd,a { overflow-wrap:anywhere; }
 .signal strong { display:block; padding-top:4px; font-size:15px; }
 .signal p { padding:4px 0 0; }
 .contact-pricing { margin-bottom:24px; }
+
+/* Align project actions and keep the work links together. */
+.project { display:flex; flex-direction:column; }
+.project-copy { display:flex; flex-direction:column; flex:1; }
+.project-links { margin-top:auto; padding-top:14px; }
+.work-more { display:flex; flex-wrap:wrap; align-items:center; gap:8px 24px; }
