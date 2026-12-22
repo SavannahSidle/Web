@@ -60,7 +60,25 @@ for prefix in ("", "v3/"):
             forms = [a for t, a in page.tags if t == "form"]
             if not forms or forms[0].get("action") != "https://formsubmit.co/projects@micadigital.ca":
                 errors.append(f"{prefix}{name}: incorrect form destination")
+        if any(tag == "iframe" for tag, _ in page.tags):
+            errors.append(f"{prefix}{name}: unexpected embedded frame")
         if name == "index.html":
+            assets = {path.resolve()}
+            for tag, attrs in page.tags:
+                resource = (attrs.get("src") if tag in ("img", "script") else
+                            attrs.get("href") if tag == "link" and attrs.get("rel") in ("stylesheet", "icon") else None)
+                if not resource:
+                    continue
+                url = urlsplit(resource)
+                if url.scheme or url.netloc:
+                    errors.append(f"{prefix}{name}: external homepage asset {resource}")
+                elif url.path:
+                    asset = (path.parent / unquote(url.path)).resolve()
+                    if asset.is_file():
+                        assets.add(asset)
+            size = sum(asset.stat().st_size for asset in assets)
+            if size > 60 * 1024:
+                errors.append(f"{prefix}{name}: uncompressed asset budget exceeded ({size} bytes)")
             cards = [a for t, a in page.tags if t == "details" and "service" in a.get("class", "").split()]
             if len(cards) != 6:
                 errors.append(f"{prefix}{name}: expected six services")
