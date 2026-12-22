@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>MICA responsive checks</title>
+<style>
+body { font: 16px/1.5 system-ui, sans-serif; color:#302335; background:#f7f0e5; margin:2rem; }
+button,select { font:inherit; padding:.6rem; min-height:44px; }
+:focus-visible { outline:3px solid #88452f; outline-offset:3px; }
+#frames { position:fixed; left:-20000px; top:0; pointer-events:none; }
+iframe { display:block; max-width:none; height:700px; border:0; }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<main>
+<h1>Responsive checks</h1>
+<p>Run a local browser layout check against the production or preview homepage. The test loads one same-origin frame at a time.</p>
+<label>Version <select id="version"><option value="../v3/">V3 preview</option><option value="../">Production</option></select></label>
+<button id="run" type="button">Run checks</button>
+<pre id="results" aria-live="polite">Ready.</pre>
+<div id="frames" aria-hidden="true" inert></div>
+</main>
+<script>
+const run = document.getElementById("run");
+const results = document.getElementById("results");
+const frames = document.getElementById("frames");
+const widths = [320,390,768,1024,1440];
+function checkWidth(width, path) {
+  return new Promise(resolve => {
+    const frame = document.createElement("iframe");
+    frame.title = "Layout check";
+    frame.style.width = width + "px";
+    const finish = result => { clearTimeout(timer); frame.remove(); resolve(result); };
+    const timer = setTimeout(() => finish({width,error:"Timed out"}), 15000);
+    frame.onload = () => {
+      try {
+        const win = frame.contentWindow, doc = frame.contentDocument;
+        const grid = doc.querySelector(".services-grid");
+        const service = doc.querySelector(".service");
+        const menu = doc.querySelector(".mobile-nav");
+        if (!grid || !service || !menu) throw Error("Homepage controls missing");
+        const initialOverflow = doc.documentElement.scrollWidth > win.innerWidth;
+        service.querySelector("summary").click();
+        const serviceOpened = service.open;
+        const expandedOverflow = doc.documentElement.scrollWidth > win.innerWidth;
+        service.querySelector("summary").click();
+        const mobileMenuVisible = win.getComputedStyle(menu).display !== "none";
+        let menuOpened = null, menuClosedAfterLink = null;
+        if (mobileMenuVisible) {
+          menu.querySelector("summary").click();
+          menuOpened = menu.open;
+          menu.querySelector("a").click();
+          menuClosedAfterLink = !menu.open;
+        }
+        const columns = win.getComputedStyle(grid).gridTemplateColumns;
+        finish({width,viewport:win.innerWidth,columns,initialOverflow,expandedOverflow,serviceOpened,mobileMenuVisible,menuOpened,menuClosedAfterLink});
+      } catch (error) { finish({width,error:String(error)}); }
+    };
+    frame.src = path;
+    frames.append(frame);
+  });
+}
+run.addEventListener("click", async () => {
+  run.disabled = true;
+  const path = document.getElementById("version").value;
+  const checks = [];
+  results.textContent = "Running…";
+  for (const width of widths) {
+    checks.push(await checkWidth(width, path));
+    results.textContent = JSON.stringify(checks, null, 2);
+  }
+  run.disabled = false;
+});
+</script>
+</body>
+</html>
