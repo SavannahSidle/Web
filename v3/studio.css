@@ -397,3 +397,8 @@ p,dd,a { overflow-wrap:anywhere; }
  .nav .button { min-height:44px; }
  .hero h1 { font-size:clamp(38px,11vw,60px); }
 }
+
+.service .service-heading { margin:0; font:inherit; letter-spacing:normal; }
+.service-title { display:block; font:400 clamp(23px,2.3vw,34px)/1.15 var(--serif); letter-spacing:-.045em; margin:5px 0; }
+.service-description { display:block; color:var(--muted); font:400 15px/1.55 var(--sans); }
+@media (max-width:900px) { .service-title { font-size:25px; } }
