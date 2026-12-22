@@ -17,8 +17,9 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; }
 <body>
 <main>
 <h1>Responsive checks</h1>
-<p>Run a local browser layout check against the production or preview homepage. The test loads one same-origin frame at a time.</p>
+<p>Run a local browser layout check against a production or preview page. The test loads one same-origin frame at a time.</p>
 <label>Version <select id="version"><option value="../v3/">V3 preview</option><option value="../">Production</option></select></label>
+<label>Page <select id="page"><option value="./">Homepage</option><option value="services.html">Services</option><option value="work.html">Work</option><option value="contact.html">Contact</option><option value="accessibility.html">Accessibility</option></select></label>
 <button id="run" type="button">Run checks</button>
 <pre id="results" aria-live="polite">Ready.</pre>
 <div id="frames" aria-hidden="true" inert></div>
@@ -41,12 +42,12 @@ function checkWidth(width, path) {
         const grid = doc.querySelector(".services-grid");
         const service = doc.querySelector(".service");
         const menu = doc.querySelector(".mobile-nav");
-        if (!grid || !service || !menu) throw Error("Homepage controls missing");
+        if (!doc.querySelector("main") || !menu) throw Error("Page controls missing");
         const initialOverflow = doc.documentElement.scrollWidth > win.innerWidth;
-        service.querySelector("summary").click();
-        const serviceOpened = service.open;
+        if (service) service.querySelector("summary").click();
+        const serviceOpened = service ? service.open : null;
         const expandedOverflow = doc.documentElement.scrollWidth > win.innerWidth;
-        service.querySelector("summary").click();
+        if (service) service.querySelector("summary").click();
         const mobileMenuVisible = win.getComputedStyle(menu).display !== "none";
         let menuOpened = null, menuClosedAfterLink = null;
         if (mobileMenuVisible) {
@@ -55,8 +56,10 @@ function checkWidth(width, path) {
           menu.querySelector("a").click();
           menuClosedAfterLink = !menu.open;
         }
-        const columns = win.getComputedStyle(grid).gridTemplateColumns;
-        finish({width,viewport:win.innerWidth,columns,initialOverflow,expandedOverflow,serviceOpened,mobileMenuVisible,menuOpened,menuClosedAfterLink});
+        const columns = grid ? win.getComputedStyle(grid).gridTemplateColumns : null;
+        const entries = [...win.performance.getEntriesByType("navigation"), ...win.performance.getEntriesByType("resource")];
+        const bytes = key => entries.reduce((sum, entry) => sum + (entry[key] || 0), 0);
+        finish({width,viewport:win.innerWidth,columns,initialOverflow,expandedOverflow,serviceOpened,mobileMenuVisible,menuOpened,menuClosedAfterLink,resourceEntries:entries.length,encodedBodyBytes:bytes("encodedBodySize"),transferBytes:bytes("transferSize")});
       } catch (error) { finish({width,error:String(error)}); }
     };
     frame.src = path;
@@ -65,7 +68,8 @@ function checkWidth(width, path) {
 }
 run.addEventListener("click", async () => {
   run.disabled = true;
-  const path = document.getElementById("version").value;
+  const base = new URL(document.getElementById("version").value, location.href);
+  const path = new URL(document.getElementById("page").value, base).href;
   const checks = [];
   results.textContent = "Running…";
   for (const width of widths) {
