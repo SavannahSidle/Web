@@ -1,0 +1,29 @@
+/* Study index and focused service pages */
+.collection-toolbar { border-block:1px solid var(--line); padding:24px 0; margin-bottom:28px; }
+.collection-toolbar h2 { font-size:clamp(28px,3vw,42px); margin-bottom:12px; }
+.collection-filters { display:flex; flex-wrap:wrap; gap:8px; }
+.collection-filters button { border:1px solid var(--line); border-radius:24px; background:var(--paper); color:var(--ink); padding:9px 16px; min-height:44px; cursor:pointer; }
+.collection-filters button[aria-pressed="true"] { background:var(--plum); border-color:var(--plum); color:var(--paper); }
+#filter-status { color:var(--muted); margin-top:8px; }
+.collection-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px 22px; }
+.collection-card { border-bottom:1px solid var(--line); padding-bottom:16px; min-width:0; }
+.collection-card[hidden] { display:none; }
+.collection-cover { display:block; aspect-ratio:12/7; overflow:hidden; background:var(--plum-mid); }
+.collection-cover img,.collection-cover svg { display:block; width:100%; height:100%; object-fit:cover; }
+.collection-copy { padding-top:12px; }
+.collection-label { color:var(--rust); font-size:13px; font-weight:700; }
+.collection-copy h2 { font-size:clamp(24px,2.5vw,36px); letter-spacing:-.025em; margin:5px 0 10px; }
+.collection-copy summary { cursor:pointer; min-height:44px; padding:10px 0; font-weight:700; }
+.collection-copy dl { margin:0 0 12px; }
+.collection-copy dt { font-weight:700; }
+.collection-copy dd { margin:0 0 8px; color:var(--muted); }
+.collection-links { display:flex; flex-wrap:wrap; gap:4px 16px; }
+.collection-links a { display:inline-flex; align-items:center; min-height:44px; font-weight:700; }
+.service-detail-layout { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:clamp(24px,5vw,72px); align-items:start; }
+.service-detail-layout .reading-section { max-width:none; }
+.service-detail-aside { background:#dce8f3; color:#172d43; padding:clamp(18px,3vw,32px); }
+.service-detail-aside h2 { font-size:clamp(26px,3vw,38px); }
+.service-detail-aside dt { font-weight:700; margin-top:12px; }
+.service-detail-aside dd { margin:0; }
+@media(max-width:900px) { .collection-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:560px) { .collection-grid,.service-detail-layout { grid-template-columns:1fr; } }

@@ -13,6 +13,3 @@ document.querySelectorAll(".mobile-nav").forEach(menu => {
     if (menu.open && !menu.contains(event.target)) menu.open = false;
   });
 });
-
-// Preserve links to the earlier interface gallery.
-if ((location.pathname === "/" || location.pathname === "/index.html") && location.hash === "#design-studies") location.replace("v2/#design-studies");

@@ -420,3 +420,14 @@ p,dd,a { overflow-wrap:anywhere; }
 .project-copy { display:flex; flex-direction:column; flex:1; }
 .project-links { margin-top:auto; padding-top:14px; }
 .work-more { display:flex; flex-wrap:wrap; align-items:center; gap:8px 24px; }
+
+/* Readable navigation and generous space for service reading. */
+.nav nav a, .mobile-nav summary, .service-title {
+  font-family:var(--sans);
+  letter-spacing:normal;
+}
+.service-title { font-weight:700; font-size:clamp(21px,2vw,28px); }
+.page-intro h1, .reading-section h2 { letter-spacing:-.025em; }
+.service-list .reading-section { padding:24px 0; }
+.service-list .reading-section h2 { font-family:var(--sans); font-weight:700; font-size:clamp(23px,2.5vw,32px); }
+.service-list .reading-section a { display:inline-flex; align-items:center; min-height:44px; }
