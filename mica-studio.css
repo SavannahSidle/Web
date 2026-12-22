@@ -1,3 +1,4 @@
+@import url("mica-fonts.css");
 
     :root {
       color-scheme: light;
@@ -431,3 +432,22 @@ p,dd,a { overflow-wrap:anywhere; }
 .service-list .reading-section { padding:24px 0; }
 .service-list .reading-section h2 { font-family:var(--sans); font-weight:700; font-size:clamp(23px,2.5vw,32px); }
 .service-list .reading-section a { display:inline-flex; align-items:center; min-height:44px; }
+
+/* Studio typography and restrained light accents. */
+:root { --serif:"DM Serif Display",Georgia,serif; --sans:"IBM Plex Sans",Arial,sans-serif; --mono:"IBM Plex Mono",monospace; }
+.eyebrow { font-family:var(--mono); font-weight:600; letter-spacing:.1em; }
+.hero h1, .page-intro h1 { letter-spacing:-.035em; }
+h2 { letter-spacing:-.035em; }
+.site-header { border-bottom:1px solid #f7f0e54d; }
+.about { background:linear-gradient(115deg,#291d30,#453249); }
+.contact { background:#201725; }
+.signals { background:#fff9f0; border-color:var(--line); }
+.steps li { grid-template-columns:1fr; }
+.steps li::before { display:none; }
+.service-detail-nav { position:sticky; top:20px; align-self:start; padding:16px; border-left:2px solid var(--line); }
+.service-detail-nav a { display:flex; align-items:center; min-height:44px; padding:6px 10px; text-decoration:none; border-left:3px solid transparent; }
+.service-detail-nav a[aria-current="location"] { background:#dce8f3; color:#172d43; border-left-color:#345f83; font-weight:700; }
+.services-layout { display:grid; grid-template-columns:minmax(180px,1fr) minmax(0,3fr); gap:clamp(20px,4vw,60px); align-items:start; }
+.services-layout .service-list { grid-template-columns:1fr; gap:12px; }
+.services-layout .reading-section { max-width:none; }
+@media(max-width:720px) { .services-layout { grid-template-columns:1fr; } .service-detail-nav { position:static; } }

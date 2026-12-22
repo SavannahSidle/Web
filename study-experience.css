@@ -1,0 +1,18 @@
+/* The surrounding studio page stays neutral. Original study canvases retain their own design. */
+.study-page { margin:0; background:#f7f0e5; color:#302335; font:16px/1.55 "IBM Plex Sans",Arial,sans-serif; }
+.study-page main { width:min(1000px,92%); margin:auto; padding:24px 0 48px; }
+.study-navigation { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; border-bottom:1px solid #cbb9aa; }
+.study-navigation a,.study-back a { display:inline-flex; align-items:center; min-height:44px; color:#593c55; font-weight:600; }
+.study-intro { margin:32px 0 24px; max-width:740px; }
+.study-intro h1 { font:400 clamp(36px,6vw,68px)/1.08 "DM Serif Display",Georgia,serif; margin:8px 0; }
+.study-page .design-studies { padding:0; margin:0; background:transparent; color:inherit; }
+.study-page .design-studies .studies-grid { display:block; }
+.study-page .design-studies .study { margin:0; width:100%; max-width:none; }
+.study-page .design-studies .study-context { display:none; }
+.study-page .study-description { margin:24px 0; border-top:1px solid #cbb9aa; padding-top:20px; }
+.study-description h2 { font:400 30px/1.2 "DM Serif Display",Georgia,serif; }
+.study-description dt { font-weight:700; margin-top:10px; }
+.study-description dd { margin:0; }
+.study-page .model-credit { font-size:14px; }
+.study-page a:focus-visible,.study-page button:focus-visible,.study-page select:focus-visible,.study-page [tabindex]:focus-visible { outline:3px solid #88452f; outline-offset:3px; }
+@media(prefers-reduced-motion:reduce) { .study-page *, .study-page *::before,.study-page *::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
