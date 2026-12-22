@@ -1,17 +1,15 @@
 # MICA Digital V3 preview
 
-V3 copies the current homepage and leaves the production homepage and earlier versions unchanged.
+V3 is an independent, noindex preview. Its HTML, stylesheet, script and mark are local to this directory. Production pages use their own assets at the repository root.
 
-## Critical launch items
+## Studio pages
 
-- Contact form posts to the existing FormSubmit endpoint for projects@micadigital.ca. It includes a honeypot, a service selector, a confirmation page and a direct email fallback. FormSubmit retains its default CAPTCHA.
-- The privacy notice explains which fields FormSubmit processes.
-- Project inquiries consistently use projects@micadigital.ca in V3.
-- The interface studies remain available at /v2/#design-studies. V3 also has a #design-studies anchor at selected work.
-- Footer links map to the existing service, about and contact pages.
-- The circular copper M is the single V3 mark, used in the header and favicon. The wordmark is MICA Digital.
-- V3 is noindex with the production homepage as canonical. When promoting it, update canonical and robots metadata, sitemap and /#design-studies navigation as appropriate.
+Services, pricing, FAQs, project overviews, accessibility information and the contact form are available in both versions. The older interface gallery remains at /v2/#design-studies. Its optional 3D viewer loads on request.
 
-## Delivery verification
+## Contact verification
 
-FormSubmit may require the owner to activate the form by email. A successful submission page alone cannot prove inbox delivery. Verify the activation email and confirm a test inquiry reaches projects@micadigital.ca, including spam. No delivery or activation is asserted here.
+The form posts to FormSubmit for projects@micadigital.ca and retains the honeypot, default CAPTCHA, privacy notice, confirmation page and email fallback. The owner must complete any activation email and verify receipt of a labelled test in the business inbox, including spam. A confirmation page alone cannot establish delivery.
+
+## Publishing
+
+Promote verified preview changes to the corresponding root files, updating canonical URLs, robots directives and the sitemap. Check the public pages and GitHub Pages build after pushing to main.
