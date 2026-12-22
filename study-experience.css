@@ -16,3 +16,45 @@
 .study-page .model-credit { font-size:14px; }
 .study-page a:focus-visible,.study-page button:focus-visible,.study-page select:focus-visible,.study-page [tabindex]:focus-visible { outline:3px solid #88452f; outline-offset:3px; }
 @media(prefers-reduced-motion:reduce) { .study-page *, .study-page *::before,.study-page *::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+
+/* Give the field guide its own responsive layout and usable controls. */
+.study-page .study-dinosaur .dinosaur-screen {
+  display:grid!important; grid-template-columns:1fr 1fr; gap:12px;
+  position:relative!important; height:auto!important; min-height:0!important;
+  aspect-ratio:auto!important; padding:clamp(16px,3vw,32px)!important;
+  background:#142526!important; color:#f7f0e5!important;
+}
+.study-page .study-dinosaur :is(.dinosaur-header,.pangaea-panel,.dinosaur-focus,.raptor-viewport,.dinosaur-periods) {
+  position:relative!important; inset:auto!important; transform:none!important;
+  width:auto!important; height:auto!important; max-width:none!important;
+}
+.study-page .study-dinosaur .dinosaur-header { grid-column:1/-1; font:600 13px/1.4 "IBM Plex Mono",monospace; }
+.study-page .study-dinosaur .pangaea-panel { display:flex!important; align-items:center; gap:10px; padding:10px!important; }
+.study-page .study-dinosaur .pangaea-map { width:54px!important; height:40px!important; }
+.study-page .study-dinosaur .pangaea-panel strong { font-size:16px!important; }
+.study-page .study-dinosaur .dinosaur-focus { padding:10px!important; text-align:left!important; }
+.study-page .study-dinosaur .dinosaur-focus h3 { font-size:clamp(24px,3vw,36px)!important; }
+.study-page .study-dinosaur .dinosaur-focus :is(small,span,i) { font-size:14px!important; }
+.study-page .study-dinosaur .raptor-viewport {
+  grid-column:1/-1; min-height:300px!important; height:clamp(300px,48vw,510px)!important;
+  overflow:hidden; touch-action:none;
+}
+.study-page .study-dinosaur .dinosaur-picker { position:absolute!important; top:10px!important; left:10px!important; max-width:60%!important; }
+.study-page .study-dinosaur .dinosaur-picker select { min-height:44px; padding:8px!important; font:600 15px/1.3 "IBM Plex Sans",sans-serif!important; }
+.study-page .study-dinosaur .raptor-controls {
+  position:absolute!important; inset:auto 10px 10px auto!important; display:flex!important;
+  gap:6px!important; padding:4px!important; background:#142526!important;
+}
+.study-page .study-dinosaur .raptor-controls button {
+  display:inline-flex!important; align-items:center; justify-content:center;
+  width:44px!important; height:44px!important; min-width:44px; font-size:20px!important;
+}
+.study-page .study-dinosaur .raptor-hint { position:absolute!important; bottom:62px!important; left:10px!important; font-size:12px!important; }
+.study-page .study-dinosaur .dinosaur-periods { grid-column:1/-1; font-size:13px!important; }
+.study-page .study-dinosaur .raptor-notes { position:relative!important; inset:auto!important; margin:0!important; grid-column:1/-1; }
+.study-page .study-dinosaur #load-dinosaur-viewer { min-height:44px; margin-bottom:12px; }
+@media(max-width:560px) {
+  .study-page .study-dinosaur .dinosaur-screen { grid-template-columns:1fr; }
+  .study-page .study-dinosaur .pangaea-panel,.study-page .study-dinosaur .dinosaur-focus { grid-column:1; }
+  .study-page .study-dinosaur .raptor-hint { max-width:90%; }
+}

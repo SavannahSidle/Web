@@ -36,9 +36,11 @@ for slug in slugs:
 dino = (root / 'studies/dinosaur.html').read_text()
 for hook in ('data-dinosaur-select', 'data-raptor-view', 'data-raptor-action="reset"',
              'data-raptor-action="zoom-in"', 'data-raptor-action="zoom-out"',
-             'load-dinosaur-viewer', 'dinosaur-models.js'):
+             'load-dinosaur-viewer', 'study-dinosaur.js'):
     if hook not in dino:
         errors.append(f'dinosaur: missing {hook}')
+if 'dinosaur-models.js' not in (root / 'study-dinosaur.js').read_text():
+    errors.append('dinosaur: missing model loader')
 print(f'Checked {len(slugs)} original study experiences.')
 for error in errors:
     print(error)
